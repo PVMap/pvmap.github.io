@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Port Vale MUD Design Helper</title>
+        <style>
+            body {
+                font-family: monospace;
+                background: #281535;
+                color: white; 
+                padding: 40px;
+                max-width: 600px;
+                height: 100vh;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            h1 {
+                color: #1ac1f8;
+                font-family: sans-serif;
+                font-size: 42px;
+                text-align: center;
+            }
+            
+            select, input[type="text"], textarea, button {
+                width: 100%;
+                padding: 10px;
+                background-color: #34273e;
+                color: #ffffff;
+                border: 1px solid #b8a5b8;
+                border-radius: 4px;
+                font-size: 16px;
+                box-sizing: border-box;
+            }
+            
+            .box3-wrapper {
+                position: relative;
+                width: 100%;
+                display: flex;
+            }
+
+            textarea#field3 {
+                height: 120px;
+                resize: none;
+                padding-bottom: 35px; 
+                margin: 0;
+            }
+
+            .counter-box {
+                position: absolute;
+                bottom: 10px;
+                right: 12px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 13px;
+                color: #888;
+                pointer-events: none; 
+                user-select: none;
+            }
+
+            .counter-box svg {
+                transform: rotate(-90deg); 
+            }
+
+            .counter-box circle {
+                fill: none;
+                stroke-width: 3;
+            }
+
+            .counter-box circle.bg {
+                stroke: #555; 
+            }
+
+            .counter-box circle.fg {
+                stroke: #ffffff; 
+                stroke-dasharray: 50.26; 
+                stroke-dashoffset: 50.26; 
+                transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;
+            }
+
+            .button-group {
+                display: flex;
+                gap: 10px;
+                width: 100%;
+            }
+
+            button {
+                flex: 1; 
+                background-color: #2795ba;
+                color: white;
+                cursor: pointer;
+                font-weight: bold;
+                border: none;
+                transition: background-color 0.2s;
+            }
+
+            button:hover {
+                background-color: #4585a0;
+            }
+
+            #copyBtn2 {
+                filter:hue-rotate(105deg);
+            }
+
+            #output {
+                background-color: #000;
+                padding: 15px;
+                min-height: 50px;
+                border-radius: 4px;
+                border: 1px solid #4d4d4d;
+                font-size: 18px;
+                white-space: pre-wrap; 
+                margin-top: 10px;
+            }
+
+            #help table {
+                width: 100%;
+                border-spacing: 1px;
+            }
+
+            #help td {
+                width: 32.2px;
+                height: 32.2px;
+                text-align: center;
+                font-size: 1.5em;
+                text-shadow: 1px 1px 1px black, 1px 1px 2px black, 1px 1px 3px black;
+            }
+
+        </style>
+    </head>
+    <body>
+
+        <h1 style="margin-bottom:0;">Port Vale MUD Design Helper</h1>
+        <p style="text-align:center;;margin-top:0;">The Map Took A Nap</p>
+        
+        <select id="field1">
+            <option value="finger">Finger (Rings)</option>
+            <option value="neck">Neck (Necklaces)</option>
+            <option value="head">Head (Hats)</option>
+            <option value="feet">Feet (Socks/Stockings (NOT Shoes))</option>
+            <option value="hands">Hands (Glvoes)</option>
+            <option value="shoes">Shoes (Shoes)</option>
+            <option value="hair">Hair (Bows/Ribbons (NOT Hats))</option>
+            <option value="mouth">Mouth (Pacifiers)</option>
+            <option value="waist">Waist (Belts)</option>
+            <option value="ears">Ears (Earrings)</option>
+            <option value="glasses">Glasses (Glasses)</option>
+            <option value="hold">Hold (Toys/Dolls/Stuffies/Portable Electronics)</option>
+            <option value="bag">Bag (Bags)</option>
+            <option value="ppants">Ppants (Plastic Pants)</option>
+            <option value="wrist">Wrist (Bracelets/Wristbands)</option>
+            <option value="wrist-watch">Wrist-watch (Watches)</option>
+            <option value="food">Food (Edible Items)</option>
+            <option value="drink">Drink (Drink Containers)</option>
+            <option value="coat">Coat (Coats/Blankets)</option>
+            <option value="bag">Bag (Containers)</option>
+            <option value="">---------------------------------------------------------------------------------------------------------</option>
+            <option value="bra">Bra (Bras)</option>
+            <option value="underwear">Underwear (Underwear)</option>
+            <option value="">---------------------------------------------------------------------------------------------------------</option>
+            <option value="body">Body (Shirts)</option>
+            <option value="body-loose">Body-loose (Loose shirts)</option>
+            <option value="">---------------------------------------------------------------------------------------------------------</option>
+            <option value="wrist-lock">Wrist-lock (Locking Wrist Slot)</option>
+            <option value="neck-lock">Neck-lock (Locking Neck Slot)</option>
+            <option value="coat-lock">Coat-lock (Locking Coat Slot)</option>
+            <option value="hands-lock">Hands-lock (Locking Hands Slot)</option>
+            <option value="shoes-lock">Shoes-lock (Locking Shoes Slot)</option>
+            <option value="mouth-lock">Mouth-lock (Locking Mouth Slot)</option>
+            <option value="waist-lock">Waist-lock (Locking Waist Slot)</option>
+            <option value="">---------------------------------------------------------------------------------------------------------</option>
+            <option value="legs-pull">Legs-pull (Shorts/Pant)</option>
+            <option value="legs-lift">Legs-lift (Skirts)</option>
+            <option value="legs-snap">Legs-snap (Snappy... Pants?)</option>
+            <option value="legs-short">Legs-short (Short Skirts)</option>
+            <option value="legs-pull-l">Legs-pull-l (Loose Shorts/Pants)</option>
+            <option value="legs-lift-l">Legs-lift-l (Loose Skirts)</option>
+            <option value="legs-lift-w">Legs-lift-w (High-riding Skirts)</option>
+            <option value="legs-pull-w">Legs-pull-w (High-riding Pants)</option>
+            <option value="">---------------------------------------------------------------------------------------------------------</option>
+            <option value="about-lift">About-lift (Dresses/Gowns)</option>
+            <option value="about-snap">About-snap (Onesies/Overalls)</option>
+            <option value="about-pull">About-pull (Overalls w/o Snaps)</option>
+            <option value="about-short">About-short (Very Short Dresses/Gowns)</option>
+            <option value="about-lift-l">About-lift-l (Loose Dresses/Gowns)</option>
+            <option value="about-pull-l">About-pull-l (Loose Overalls w/o Snaps)</option>
+        </select>
+
+        <input type="text" id="field2" placeholder="Item tags WITHOUT the single quotes e.g. short sundress">
+
+        <div class="box3-wrapper">
+            <textarea id="field3" placeholder="Type here... e.g. a &Dratty {Wwhite shirt"></textarea>
+            <div class="counter-box">
+                <span id="charCount">0/120</span>
+                <svg width="20" height="20">
+                    <circle class="bg" cx="10" cy="10" r="8"></circle>
+                    <circle id="progressCircle" class="fg" cx="10" cy="10" r="8"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <div id="output"><span></span></div>
+
+        <div class="button-group">
+            <button id="copyBtn1">Copy Test</button>
+            <button id="copyBtn2">Copy Final</button>
+        </div>
+
+        <div id="help">
+            <table>
+                <tbody>
+                    <tr>
+                        <td style="background-color:rgb(0,0,128);">{b</td>
+                        <td style="background-color:rgb(0,0,255);">{B</td>
+                        <td style="background-color:rgb(0,95,255);">&b</td>
+                        <td style="background-color:rgb(95,135,255);">&l</td>
+                        <td style="background-color:rgb(0,175,255);">&d</td>
+                        <td style="background-color:rgb(95,175,255);">&m</td>
+                        <td style="background-color:rgb(0,215,255);">&g</td>
+                        <td style="background-color:rgb(0,255,255);">{C</td>
+                        <td style="background-color:rgb(95,255,255);">&p</td>
+                        <td style="background-color:rgb(95,215,255);">&o</td>
+                        <td style="background-color:rgb(95,135,175);">&k</td>
+                        <td style="background-color:rgb(135,215,255);">&w</td>
+                    </tr>
+
+                    <tr>
+                        <td style="background-color:rgb(0,95,135);">&a</td>
+                        <td style="background-color:rgb(0,128,128);">{c</td>
+                        <td style="background-color:rgb(0,128,0);">{g</td>
+                        <td style="background-color:rgb(0,175,135);">&c</td>
+                        <td style="background-color:rgb(0,215,175);">&f</td>
+                        <td style="background-color:rgb(0,215,0);">&e</td>
+                        <td style="background-color:rgb(0,255,0);">{G</td>
+                        <td style="background-color:rgb(95,215,135);">&n</td>
+                        <td style="background-color:rgb(135,215,175);">&v</td>
+                        <td style="background-color:rgb(175,255,215);">&H</td>
+                        <td style="background-color:rgb(175,215,215);">&G</td>
+                    </tr>
+
+                    <tr>
+                        <td style="background-color:rgb(135,95,0);">&A</td>
+                        <td style="background-color:rgb(128,128,0);">{y</td>
+                        <td style="background-color:rgb(135,135,95);">&t</td>
+                        <td style="background-color:rgb(175,135,95);">&D</td>
+                        <td style="background-color:rgb(215,95,0);">&K</td>
+                        <td style="background-color:rgb(215,135,0);">&M</td>
+                        <td style="background-color:rgb(255,135,0);">&S</td>
+                        <td style="background-color:rgb(215,175,0);">&N</td>
+                        <td style="background-color:rgb(255,175,95);">&U</td>
+                        <td style="background-color:rgb(255,215,95);">&V</td>
+                        <td style="background-color:rgb(215,215,0);">&O</td>
+                        <td style="background-color:rgb(255,255,0);">{Y</td>
+                        <td style="background-color:rgb(255,255,135);">&W</td>
+                        <td style="background-color:rgb(255,255,215);">&Y</td>
+                    </tr>
+
+                    <tr>
+                        <td style="background-color:rgb(128,0,0);">{r</td>
+                        <td style="background-color:rgb(135,0,0);">&q</td>
+                        <td style="background-color:rgb(215,0,95);">&I</td>
+                        <td style="background-color:rgb(255,0,0);">{R</td>
+                        <td style="background-color:rgb(255,0,135);">&Q</td>
+                    </tr>
+
+                    <tr>
+                        <td style="background-color:rgb(95,0,175);">&i</td>
+                        <td style="background-color:rgb(128,0,128);">{m</td>
+                        <td style="background-color:rgb(135,0,215);">&r</td>
+                        <td style="background-color:rgb(95,95,175);">&j</td>
+                        <td style="background-color:rgb(135,95,215);">&s</td>
+                        <td style="background-color:rgb(135,135,255);">&u</td>
+                        <td style="background-color:rgb(175,0,175);">&B</td>
+                        <td style="background-color:rgb(215,0,215);">&J</td>
+                        <td style="background-color:rgb(175,0,255);">&C</td>
+                        <td style="background-color:rgb(255,0,255);">&R</td>
+                        <td style="background-color:rgb(255,0,255);">{M</td>
+                        <td style="background-color:rgb(215,95,215);">&L</td>
+                        <td style="background-color:rgb(255,135,255);">&T</td>
+                        <td style="background-color:rgb(215,175,255);">&y</td>
+                        <td style="background-color:rgb(255,215,255);">&h</td>
+                        <td style="background-color:rgb(175,175,215);">&F</td>
+                        <td style="background-color:rgb(215,215,255);">&P</td>
+                    </tr>
+
+                    <tr>
+                        <td style="background-color:rgb(0,0,0);">{d</td>
+                        <td style="background-color:rgb(108,108,108);">&z</td>
+                        <td style="background-color:rgb(128,128,128);">{D</td>
+                        <td style="background-color:rgb(175,175,175);">&E</td>
+                        <td style="background-color:rgb(192,192,192);">&x</td>
+                        <td style="background-color:rgb(192,192,192);">&X</td>
+                        <td style="background-color:rgb(192,192,192);">{x</td>
+                        <td style="background-color:rgb(192,192,192);">{w</td>
+                        <td style="background-color:rgb(228,228,228);">&Z</td>
+                        <td style="background-color:rgb(255,255,255);">{W</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+                    
+
+        <script>
+            const colorMap = {
+                // & colours
+                '&a': 'rgb(0,95,135)',
+                '&b': 'rgb(0,95,255)',
+                '&c': 'rgb(0,175,135)',
+                '&d': 'rgb(0,175,255)',
+                '&e': 'rgb(0,215,0)',
+                '&f': 'rgb(0,215,175)',
+                '&g': 'rgb(0,215,255)',
+                '&h': 'rgb(255,215,255)',
+                '&i': 'rgb(95,0,175)',
+                '&j': 'rgb(95,95,175)',
+                '&k': 'rgb(95,135,175)',
+                '&l': 'rgb(95,135,255)',
+                '&m': 'rgb(95,175,255)',
+                '&n': 'rgb(95,215,135)',
+                '&o': 'rgb(95,215,255)',
+                '&p': 'rgb(95,255,255)',
+                '&q': 'rgb(135,0,0)',
+                '&r': 'rgb(135,0,215)',
+                '&s': 'rgb(135,95,215)',
+                '&t': 'rgb(135,135,95)',
+                '&u': 'rgb(135,135,255)',
+                '&v': 'rgb(135,215,175)',
+                '&w': 'rgb(135,215,255)',
+                '&x': 'rgb(192,192,192)',
+                '&y': 'rgb(215,175,255)',
+                '&z': 'rgb(108,108,108)',
+                '&A': 'rgb(135,95,0)',
+                '&B': 'rgb(175,0,175)',
+                '&C': 'rgb(175,0,255)',
+                '&D': 'rgb(175,135,95)',
+                '&E': 'rgb(175,175,175)',
+                '&F': 'rgb(175,175,215)',
+                '&G': 'rgb(175,215,215)',
+                '&H': 'rgb(175,255,215)',
+                '&I': 'rgb(215,0,95)',
+                '&J': 'rgb(215,0,215)',
+                '&K': 'rgb(215,95,0)',
+                '&L': 'rgb(215,95,215)',
+                '&M': 'rgb(215,135,0)',
+                '&N': 'rgb(215,175,0)',
+                '&O': 'rgb(215,215,0)',
+                '&P': 'rgb(215,215,255)',
+                '&Q': 'rgb(255,0,135)',
+                '&R': 'rgb(255,0,255)',
+                '&S': 'rgb(255,135,0)',
+                '&T': 'rgb(255,135,255)',
+                '&U': 'rgb(255,175,95)',
+                '&V': 'rgb(255,215,95)',
+                '&W': 'rgb(255,255,135)',
+                '&X': 'rgb(192,192,192)',
+                '&Y': 'rgb(255,255,215)',
+                '&Z': 'rgb(228,228,228)',
+
+                // { colours
+                '{B': 'rgb(0,0,255)',
+                '{b': 'rgb(0,0,128)',
+                '{C': 'rgb(0,255,255)',
+                '{c': 'rgb(0,128,128)',
+                '{D': 'rgb(128,128,128)',
+                '{d': 'rgb(0,0,0)',
+                '{G': 'rgb(0,255,0)',
+                '{g': 'rgb(0,128,0)',
+                '{M': 'rgb(255,0,255)',
+                '{m': 'rgb(128,0,128)',
+                '{R': 'rgb(255,0,0)',
+                '{r': 'rgb(128,0,0)',
+                '{x': 'rgb(192,192,192)',
+                '{W': 'rgb(255,255,255)',
+                '{w': 'rgb(192,192,192)',
+                '{Y': 'rgb(255,255,0)',
+                '{y': 'rgb(128,128,0)'
+            };
+
+            const field1 = document.getElementById('field1');
+            const field2 = document.getElementById('field2');
+            const field3 = document.getElementById('field3');
+            const output = document.getElementById('output');
+
+            const charCount = document.getElementById('charCount');
+            const progressCircle = document.getElementById('progressCircle');
+            
+            const copyBtn1 = document.getElementById('copyBtn1');
+            const copyBtn2 = document.getElementById('copyBtn2');
+
+            const circumference = 50.26; 
+            const maxChars = 120;
+
+            function processInput() {
+                let text = field3.value;
+                let currentLength = text.length;
+
+                let safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                let formattedText = safeText.replace(/([&{])([a-zA-Z0-9])/g, (match) => {
+                    if (colorMap[match]) {
+                        return `</span><span style="color:${colorMap[match]}">`;
+                    }
+                    return match;
+                });
+                output.innerHTML = `<span style="color:rgb(192,192,192)">${formattedText}</span>`;
+
+                charCount.innerText = `${currentLength}/${maxChars}`;
+                let percentFilled = Math.min(currentLength / maxChars, 1);
+                let offset = circumference - (percentFilled * circumference);
+                progressCircle.style.strokeDashoffset = offset;
+
+                if (currentLength < 60) {
+                    progressCircle.style.stroke = '#ffffff';
+                    charCount.style.color = '#888888';
+                } else if (currentLength >= 60 && currentLength < 90) {
+                    progressCircle.style.stroke = '#ffde05'; 
+                    charCount.style.color = '#ffde05';
+                } else if (currentLength >= 90 && currentLength < 120) {
+                    progressCircle.style.stroke = '#ff6600'; 
+                    charCount.style.color = '#ff6600';
+                } else {
+                    progressCircle.style.stroke = '#ff0000'; 
+                    charCount.style.color = '#ff0000';
+                }
+            }
+
+            field3.addEventListener('input', processInput);
+            processInput();
+
+            function flashButtonSuccess(button) {
+                const originalText = button.innerText;
+                button.innerText = "Copied!";
+                button.style.backgroundColor = "#195e75";
+
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.backgroundColor = "#2795ba";
+                }, 2000);
+            }
+
+            copyBtn1.addEventListener('click', () => {
+                const finalString = "t self " + field3.value;
+
+                navigator.clipboard.writeText(finalString)
+                    .then(() => flashButtonSuccess(copyBtn1))
+                    .catch(err => console.error('Failed to copy: ', err));
+            });
+
+            copyBtn2.addEventListener('click', () => {
+                const val1 = field1.value;
+                const val2 = field2.value;
+                const val3 = field3.value;
+
+                const finalString = `design ${val1} '${val2}' ${val3}`;
+
+                navigator.clipboard.writeText(finalString)
+                    .then(() => flashButtonSuccess(copyBtn2))
+                    .catch(err => console.error('Failed to copy: ', err));
+            });
+        </script>
+    </body>
+</html>
